@@ -1,0 +1,257 @@
+% !TEX program = lualatex
+% !BIB program = bibtex
+%----------------------------------------------------------------------------------------
+%    UQL BEAMER TEMPLATE
+%    Uncertainty Quantification Lab --- Seoul National University
+%
+%    Theme : SimpleDarkBlue  (TeX Live package: beamertheme-simpledarkblue)
+%    Fonts : Hangul = SUITE (bundled in fonts/, SIL OFL); Latin & math = default (CM)
+%    Build : latexmk main.tex            (lualatex is selected via .latexmkrc)
+%            (or: lualatex main -> bibtex main -> lualatex main -> lualatex main)
+%
+%    The lab logo is shown bottom-center of the title page.
+%    Swap figure/uql-logo.png with your own file to rebrand.
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{SimpleDarkBlue}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{kotex}                 % Korean support --- remove if not needed
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+
+\usepackage{hyperref}
+\definecolor{links}{rgb}{0.36,0.54,0.66}
+\hypersetup{
+    colorlinks  = true,
+    linkcolor   = black,
+    urlcolor    = blue,
+    filecolor   = blue,
+    pdfproducer = {LaTeX},
+    pdfcreator  = {pdfLaTeX},
+}
+\setbeamertemplate{caption}[numbered]
+
+% Compact verbatim-like inline code
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+%----------------------------------------------------------------------------------------
+%    FONTS --- Hangul = SUITE; Latin & math = default (Computer Modern)
+%----------------------------------------------------------------------------------------
+% Only Hangul uses the bundled SUITE (SIL OFL). Latin text, numerals, and math keep
+% LaTeX's default Computer Modern look, which matches the equation font. No glyph
+% fallback is needed (Latin Modern already has the em dash etc.).
+% Code (\texttt) stays monospace. Delete this block to use the theme's default fonts.
+\usepackage{fontspec}
+\defaultfontfeatures[SUITE]{
+    Path          = fonts/,
+    Extension     = .otf,
+    UprightFont   = *-Regular,
+    BoldFont      = *-Bold,
+    AutoFakeSlant = 0.15,                 % SUITE ships no italic --- fake a slant for \emph
+}
+\setmainhangulfont{SUITE}
+\setsanshangulfont{SUITE}
+
+%----------------------------------------------------------------------------------------
+%    LAB BRANDING --- title-page logo (bottom-center)
+%----------------------------------------------------------------------------------------
+
+% Logo shown at the bottom-center of the title page.
+% Replace figure/uql-logo.png with your own file (PNG or PDF) to rebrand.
+\titlegraphic{\includegraphics[height=1.2cm]{figure/uql-logo.png}}
+
+% Override SimpleDarkBlue's title page so the logo is pinned to the bottom-center.
+\makeatletter
+\setbeamertemplate{title page}{%
+    \vspace{3.0em}
+    \begingroup
+    \centering
+    % ------------------------ title + subtitle
+    \begin{beamercolorbox}[sep=10pt,center,shadow=true,rounded=true]{title}
+        \usebeamerfont{title}\inserttitle\par%
+        \ifx\insertsubtitle\@empty%
+        \else%
+            \vskip0.25em%
+            {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+        \fi%
+    \end{beamercolorbox}%
+    \vskip0.5em\par
+    % ------------------------ author
+    \begin{beamercolorbox}[sep=8pt,center]{author}
+        \usebeamerfont{author}\insertauthor
+    \end{beamercolorbox}
+    \vskip-1em
+    % ------------------------ institute
+    \begin{beamercolorbox}[sep=8pt,center]{institute}
+        \usebeamerfont{institute}\insertinstitute
+    \end{beamercolorbox}
+    % ------------------------ date
+    \begin{beamercolorbox}[sep=8pt,center]{date}
+        \usebeamerfont{date}\insertdate
+    \end{beamercolorbox}
+    \endgroup
+    % ------------------------ logo pinned to bottom-center
+    \vfill
+    {\centering\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+    \vspace{1.2em}
+}
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE METADATA
+%----------------------------------------------------------------------------------------
+
+\title{Presentation Title}
+\subtitle{Optional Subtitle}
+
+\author{Your Name}
+
+\institute
+{
+    Uncertainty Quantification Lab \\
+    Seoul National University
+}
+\date{\today}
+
+% Show a "Contents" frame highlighting the current section at every \section.
+\AtBeginSection[]
+{
+    \begin{frame}
+        \frametitle{Contents}
+        \tableofcontents[currentsection]
+    \end{frame}
+}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Overview}
+    \tableofcontents
+\end{frame}
+
+%========================================================================================
+\section{Section Name}
+%========================================================================================
+
+\begin{frame}{Frame Title}
+    A short lead sentence introduces the slide.
+
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item First point
+        \item Second point with \alert{emphasis}
+        \item Inline code looks like \code{model.fit(X, y)}
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{block}{block --- structure (blue)}
+        For definitions and takeaways.
+    \end{block}
+
+    \begin{alertblock}{alertblock --- alert (red)}
+        For warnings, caveats, and key cautions.
+    \end{alertblock}
+
+    \begin{exampleblock}{exampleblock --- example (green)}
+        For examples and side remarks.
+    \end{exampleblock}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{Two-column layout with a figure}
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \begin{itemize}
+                \item Put discussion on the left.
+                \item Reference an idea~\cite{example2025}.
+            \end{itemize}
+
+            \vspace{0.3cm}
+            \[
+                \min_\theta \; \mathbb{E}_{\mathcal{D}}\!\left[\ell\bigl(f_\theta(x), y\bigr)\right]
+            \]
+            \[ test \frac12 x \sin^2 x\]
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=0.9\linewidth]{figure/uql-logo.png}
+                \caption{\footnotesize Replace with your figure.}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{A table}
+    \begin{table}
+        \centering
+        \begin{tabular}{l c c}
+            \toprule
+                  & \textbf{Column A} & \textbf{Column B} \\
+            \midrule
+            Row 1 & 0.00              & 0.00              \\
+            Row 2 & 0.00              & 0.00              \\
+            \bottomrule
+        \end{tabular}
+        \caption{\footnotesize A \texttt{booktabs} table.}
+    \end{table}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{한글 예시 슬라이드}
+    SUITE 글꼴을 한글에 적용했습니다. 본문, \textbf{굵게}, \emph{기울임},
+    \alert{강조}, 그리고 \code{inline code} 모두 자연스럽게 어울립니다.
+
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item 첫 번째 항목 --- 한글 문장에서도 줄 간격이 안정적입니다.
+        \item 두 번째 항목 --- 영문 용어(Transformer, GBDT)와 섞어 써도 됩니다.
+        \item 인용 예시~\cite{example2025}
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{block}{핵심 요약}
+        한글 슬라이드를 작성할 때도 별도 설정 없이 그대로 사용하면 됩니다.
+    \end{block}
+\end{frame}
+
+%========================================================================================
+\section{Closing}
+%========================================================================================
+
+\begin{frame}[allowframebreaks]{References}
+    \footnotesize
+    \bibliographystyle{apalike}
+    \bibliography{ref}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}
+    \Huge{\centerline{\textbf{Thank You}}}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\end{document}

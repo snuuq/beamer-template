@@ -1,0 +1,23 @@
+{
+  // LaTeX Workshop: always build with LuaLaTeX via latexmk.
+  // latexmk auto-runs bibtex and re-runs LaTeX until \cite references resolve.
+  // (A single lualatex pass would skip bibtex and leave citations as [?].)
+  "latex-workshop.latex.recipe.default": "latexmk (lualatex)",
+  "latex-workshop.latex.build.forceRecipeUsage": true,
+  "latex-workshop.latex.tools": [
+    {
+      "name": "lualatexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-lualatex",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (lualatex)", "tools": ["lualatexmk"] }
+  ]
+}
